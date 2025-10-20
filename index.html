@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RifkiZwei</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background-color: #111;
+      color: #fff;
+      margin-top: 50px;
+    }
+    button {
+      padding: 10px 20px;
+      border: none;
+      background-color: #00ff99;
+      color: #000;
+      font-weight: bold;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #00cc77;
+    }
+    table {
+      margin: 30px auto;
+      border-collapse: collapse;
+      width: 80%;
+    }
+    th, td {
+      border: 1px solid #00ff99;
+      padding: 8px;
+    }
+    th {
+      background-color: #00ff99;
+      color: #000;
+    }
+    td {
+      background-color: #222;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Konfirmasi Hak Pilih</h2>
+  <button onclick="cekHakPilih()">Mulai</button>
+
+  <table id="tabelPeserta" style="display:none;">
+    <thead>
+      <tr>
+        <th>No</th>
+        <th>Nama</th>
+        <th>Umur</th>
+        <th>Status Hak Pilih</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <script>
+    function cekHakPilih() {
+  
+      let jumlahPeserta = parseInt(prompt("Masukkan jumlah peserta:"));
+      if (isNaN(jumlahPeserta) || jumlahPeserta <= 0) {
+        alert("Masukkan angka peserta yang valid!");
+        return;
+      }
+
+      let tabel = document.getElementById("tabelPeserta");
+      let tbody = tabel.querySelector("tbody");
+      tbody.innerHTML = "";
+
+      for (let i = 1; i <= jumlahPeserta; i++) {
+        let nama = prompt("Masukkan nama peserta ke-" + i + ":");
+        let umur = parseInt(prompt("Masukkan umur " + nama + ":"));
+
+        let status = (umur >= 17) ? "Punya hak pilih ✅" : "Belum punya hak pilih ❌";
+
+        tbody.innerHTML += `
+          <tr>
+            <td>${i}</td>
+            <td>${nama}</td>
+            <td>${umur}</td>
+            <td>${status}</td>
+          </tr>
+        `;
+      }
+      
+      tabel.style.display = "table";
+      alert("Data seluruh peserta telah dimasukkan!");
+    }
+  </script>
+
+</body>
+</html>
